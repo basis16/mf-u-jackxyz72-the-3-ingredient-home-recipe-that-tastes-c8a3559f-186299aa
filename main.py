@@ -1,32 +1,40 @@
-#!/usr/bin/env python3
-"""Write one 3-ingredient recipe line to /output/entry.txt.
+"""Garlic-butter shrimp: a 3-ingredient recipe that tastes expensive.
 
-The line is a specific, cookable home recipe that tastes expensive:
-dry-packed scallops, butter and lemon, with browned butter as the
-one small trick that makes it taste like fine dining.
+Writes the single recipe line to /output/entry.txt.
 """
 
-import os
+from pathlib import Path
 
-LINE = (
-    "Sear dry-packed scallops in foaming browned butter, 90 seconds a side, "
-    "then finish with lemon \u2014 sweet, caramelised, golden-edged, "
-    "restaurant-perfect."
-)
+INGREDIENTS = ("shrimp", "garlic", "butter")
+MAX_CHARS = 160
 
-OUTPUT_PATH = "/output/entry.txt"
+
+def build_line() -> str:
+    """Compose the one-line recipe from its parts."""
+    method = "Sear shrimp in foaming garlic butter until pink and just curled"
+    finish = "then finish with flaky salt"
+    payoff = "sweet, garlicky, restaurant-rich — ready in five minutes"
+    return f"{method}, {finish} — {payoff}."
+
+
+def validate(line: str) -> None:
+    """Fail loudly if the line breaks the competition's gate."""
+    if not line.strip():
+        raise ValueError("recipe line is empty")
+    if len(line) > MAX_CHARS:
+        raise ValueError(f"recipe line is {len(line)} chars, over {MAX_CHARS}")
+    missing = [item for item in INGREDIENTS if item not in line.lower()]
+    if missing:
+        raise ValueError(f"missing ingredients: {', '.join(missing)}")
 
 
 def main() -> None:
-    if len(LINE) > 160:
-        raise ValueError(
-            f"recipe line is {len(LINE)} characters, over the 160 limit"
-        )
-    if "\n" in LINE or not LINE.strip():
-        raise ValueError("recipe line must be a single non-empty line")
-    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
-    with open(OUTPUT_PATH, "w", encoding="utf-8", newline="") as f:
-        f.write(LINE)
+    line = build_line()
+    validate(line)
+    out = Path("/output/entry.txt")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(line, encoding="utf-8")
+    print(f"wrote {len(line)} chars to {out}")
 
 
 if __name__ == "__main__":

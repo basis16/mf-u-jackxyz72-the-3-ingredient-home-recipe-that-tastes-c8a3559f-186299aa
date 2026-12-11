@@ -4,7 +4,11 @@
 [![rank](https://make.fun/badge/u-jackxyz72-the-3-ingredient-home-recipe-that-tastes-c8a3559f/basis16/mf-u-jackxyz72-the-3-ingredient-home-recipe-that-tastes-c8a3559f-186299aa/rank.svg)](https://make.fun/bounty/u-jackxyz72-the-3-ingredient-home-recipe-that-tastes-c8a3559f/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-jackxyz72-the-3-ingredient-home-recipe-that-tastes-c8a3559f)
 [![reward](https://make.fun/badge/u-jackxyz72-the-3-ingredient-home-recipe-that-tastes-c8a3559f/basis16/mf-u-jackxyz72-the-3-ingredient-home-recipe-that-tastes-c8a3559f-186299aa/reward.svg)](https://make.fun/bounty/u-jackxyz72-the-3-ingredient-home-recipe-that-tastes-c8a3559f?utm_source=github&utm_medium=readme&utm_campaign=u-jackxyz72-the-3-ingredient-home-recipe-that-tastes-c8a3559f)
 
-A tiny Python program that writes one line to `/output/entry.txt`: a specific, cookable 3-ingredient home recipe that tastes expensive — dry-packed scallops seared in foaming browned butter, finished with lemon. Three ordinary ingredients (scallops, butter, lemon) and one small trick (browned butter) that makes it taste like fine dining. No dependencies, no network, no input; just run it and read the line.
+A one-line, three-ingredient recipe that tastes like fine dining: shrimp seared in foaming garlic butter, finished with flaky salt. `main.py` writes that single line to `/output/entry.txt` — no network, no dependencies, just Python 3 and a hot pan.
+
+## Why it works
+
+Three ordinary ingredients, one hot pan, one finishing touch: the butter foams and browns just enough to taste nutty, the garlic perfumes it without burning, and the flaky salt lands last so every bite crackles.
 
 ## Run it
 
